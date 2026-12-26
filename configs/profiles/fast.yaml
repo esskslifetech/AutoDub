@@ -1,0 +1,23 @@
+# Fast / preview profile: smallest models, no director LLM, band-split stems.
+asr:
+  model_size: "small"
+  compute_type: "int8"
+  beam_size: 2
+translate:
+  register: 0.5
+  meaning_guard: false
+length_fit:
+  max_redecode_attempts: 2
+tts:
+  use_neural_tts: false
+  openvoice_best_of: 1
+  openvoice_verify: false
+prosody:
+  openvoice_best_of: 1
+  openvoice_verify: false
+timelock:
+  l3_algorithm: "wsola"
+qc:
+  roundtrip: false
+execution:
+  max_parallel_segments: 32

@@ -1,0 +1,22 @@
+# Standard profile: the intended daily driver on the i3-10110U.
+asr:
+  model_size: "large-v3-turbo"
+  compute_type: "int8"
+  beam_size: 5
+translate:
+  register: 0.65
+  meaning_guard: true
+director:
+  # Falls back to the deterministic director when the GGUF is absent.
+  model_path: "models/qwen3_1.7b_q4/model.gguf"
+length_fit:
+  max_redecode_attempts: 4
+tts:
+  default_engine: "pocket-tts"
+  openvoice_best_of: 2
+timelock:
+  l3_algorithm: "elastic"
+liplock:
+  enabled: true
+qc:
+  roundtrip: true

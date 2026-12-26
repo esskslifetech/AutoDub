@@ -1,0 +1,10 @@
+{
+  "denylisted_subjects": [
+    "unconsented_public_figure_01",
+    "blocked_celebrity_voice",
+    "revoked_subject_999"
+  ],
+  "denylisted_passport_ids": [
+    "vp_revoked_00001"
+  ]
+}

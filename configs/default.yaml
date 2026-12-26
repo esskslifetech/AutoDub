@@ -1,0 +1,176 @@
+# Auto-Dub v2 "TrueScene" Default Configuration
+project:
+  # personal-research | commercial. Commercial profiles must not use NC weights.
+  license_profile: "personal-research"
+
+quality_bars:
+  timeline_lock_tolerance_ms: 40.0
+  # Honest identity cosine, measured as cos(SE(dub), SE(ref)); no MOS mapping.
+  min_identity_cosine: 0.60
+  max_roundtrip_cer: 0.15
+  min_dnsmos_ovrl: 3.0
+  target_rtf: 0.08
+  # Hard long-form drift cap: any utterance beyond it is flagged for review
+  # even when it stayed inside its perceptual 40/120/250 ms tier.
+  max_sync_drift_ms: 100.0
+  l5_overflow_review_threshold_ratio: 0.05
+
+ingest:
+  target_sample_rate: 48000
+  target_channels: 1
+  normalize_lufs: -23.0
+  true_peak_dbfs: -1.0
+
+vad:
+  engine: "silero-onnx"      # silero-onnx | energy
+  threshold: 0.45
+  min_speech_duration_ms: 150.0
+  min_silence_duration_ms: 100.0
+  speech_pad_ms: 30.0
+  borrowable_min_gap_ms: 120.0
+  borrowable_max_ratio: 0.40
+
+diarize:
+  engine: "sherpa-onnx"      # sherpa-onnx (pyannote-seg3 + CAM++) | embedding
+  min_speakers: 1
+  max_speakers: 8
+  clustering_threshold: 0.71
+
+asr:
+  engine: "faster-whisper"
+  model_size: "large-v3"     # standard profile: large-v3-turbo; preview: small
+  compute_type: "int8"
+  beam_size: 5
+  word_timestamps: true
+
+align:
+  engine: "ctc-onnx"        # ctc-onnx | espeak
+  g2p_backend: "espeak-ng"
+  frame_shift_ms: 10.0
+
+translate:
+  engine: "gtx-preview"     # preview backend only; director owns quality
+  compute_type: "int8"
+  register: 0.65            # 0 = formal, 1 = street
+  meaning_guard: true
+  meaning_min_similarity: 0.55
+
+director:
+  model_path: ""            # Qwen3 GGUF for llama.cpp; empty = deterministic director
+  glossary: {}
+
+length_fit:
+  min_ratio: 0.85
+  max_ratio: 1.15
+  max_redecode_attempts: 4
+
+voiceprint:
+  engine: "ecapa-tdnn"
+  embedding_dim: 256
+  require_consent_passport: true
+  require_synthetic_disclosure: true
+  reference_max_total_sec: 20.0
+  reference_max_clip_sec: 10.0
+  reference_min_clip_sec: 0.8
+  reference_denoise: true
+  reference_isolation_thr_db: -40.0
+
+tts:
+  default_engine: "pocket-tts"
+  # CPU-native carriers (Pocket/Kokoro/Piper/Melo) run locally; edge is preview only.
+  use_neural_tts: false
+  openvoice_clone: true
+  character_rvc: false
+  l2_duration_control_min_scale: 0.78
+  l2_duration_control_max_scale: 1.22
+  dub_mood: "natural"
+  match_video_loudness: true
+  compact_internal_silence: true
+  silence_threshold_db: -44.0
+  neural_concurrency: 16
+  edge_tts_timeout_sec: 14.0
+  edge_tts_retries: 2
+  rvc_batch_size: 4
+  rvc_batch_timeout_sec: 240.0
+  apply_video_contour_lock: true
+  speaker_pitch_lock: true
+  speaker_pitch_max_semitones: 0.0
+  micro_fade_ms: 2.0
+  base_wpm: null
+  neural_voice_map: {}
+  write_scorecard: true
+
+prosody:
+  pitch_transfer_strength: 0.85
+  energy_transfer_strength: 0.75
+  openvoice_clone: true
+  openvoice_tau: 0.40
+  openvoice_best_of: 2
+  openvoice_tau_grid: []
+  openvoice_verify: true
+  openvoice_min_similarity: 0.40
+  openvoice_discriminative_weight: 0.25
+  # AccentDial: interpolate the render embedding toward the carrier voice
+  # (0 = pure speaker identity, 1 = carrier accent). Identity QC stays measured
+  # against the unblended speaker reference.
+  openvoice_accent_flavour: 0.0
+  # Scene-local reference adaptation: 70% global speaker centroid + 30% clips
+  # whose delivery matches this line's emotion tag.
+  openvoice_scene_local_weight: 0.30
+  openvoice_clean_path: true
+
+timelock:
+  lock_tolerance_ms: 40.0
+  l3_max_stretch_deviation: 0.15
+  l3_algorithm: "wsola"      # wsola | phase_vocoder | psola | elastic
+  l4_min_silence_ms: 120.0
+  l4_max_steal_ratio: 0.40
+  l5_crossfade_ms: 20.0
+  enable_pause_squeeze: true
+  pause_max_ms: 120.0
+  pause_target_ms: 75.0
+  breath_keep_ratio: 0.70
+  elastic_min_ratio: 0.80
+  elastic_max_ratio: 1.25
+
+liplock:
+  enabled: true
+  default_visibility: 0.5
+  # Perceptual sync budget override: auto | on_screen | off_screen | voiceover.
+  # auto uses measured mouth visibility and the per-utterance voiceover flag.
+  sync_mode: auto
+
+qc:
+  roundtrip: true
+  roundtrip_asr_model: "small"
+
+mix:
+  stem_separator: "band-split"   # mdx-onnx-windowed when MDX-Net ONNX is installed
+  dub_lufs: -16.0
+  bg_bed_gain_db: -6.0
+  dub_gain_db: 0.0
+  source_stem_gain_db: -28.0
+  overflow_duck_db: -16.0
+  duck_bg: true
+  duck_attenuation_db: -9.5
+  keep_source_stem: false
+  crossfade_ms: 20.0
+  nonverbal_duck_db: -9.0
+  reverb_send: 0.08
+
+safety:
+  watermark_engine: "audioseal"
+  watermark_strength: 0.008
+  attach_c2pa_manifest: true
+  denylist_path: "configs/denylist.json"
+
+execution:
+  max_parallel_segments: 32
+  queue_max_size: 64
+  cache_dir: ".autodub_cache"
+  enable_cache: true
+  # Artifact cache GC: expired entries first, then LRU until the size budget fits.
+  cache_max_gb: 8.0
+  cache_max_age_days: 14.0
+  # i3-10110U / 8 GB reference: keep peak resident models under this budget.
+  memory_budget_mb: 4600

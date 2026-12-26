@@ -1,0 +1,62 @@
+language: hi
+lexicon:
+- formal: 'मुझे खेद है, लेकिन '
+  colloquial: 'सॉरी यार, पर '
+- formal: 'मुझे खेद है '
+  colloquial: 'सॉरी '
+- formal: 'मुझे माफ़ करें, लेकिन '
+  colloquial: 'सॉरी पर '
+- formal: वितरण के प्रभारी
+  colloquial: डिस्ट्रीब्यूशन के इंचार्ज
+- formal: वितरण
+  colloquial: डिस्ट्रीब्यूशन
+- formal: विवाह परामर्शदाता
+  colloquial: मैरिज काउंसलर
+- formal: परामर्शदाता
+  colloquial: काउंसलर
+- formal: बुनियादी ढांचे
+  colloquial: प्रॉपर सेटअप
+- formal: बुनियादी ढांचा
+  colloquial: सेटअप
+- formal: उत्पाद
+  colloquial: प्रोडक्ट
+- formal: इन्वेंट्री
+  colloquial: स्टॉक
+- formal: व्यवसायी व्यक्ति
+  colloquial: बिज़नेसमैन
+- formal: व्यवसायी
+  colloquial: बिज़नेसमैन
+- formal: व्यावसायिक खतरे
+  colloquial: धंधे का रिस्क
+- formal: दवा विक्रेता
+  colloquial: डीलर
+- formal: प्रवर्तकों
+  colloquial: दमदार बंदों
+- formal: मांसपेशियों
+  colloquial: मसल
+- formal: पैदल सैनिकों
+  colloquial: नीचे काम करने वाले बंदों
+- formal: सकारात्मक
+  colloquial: पॉजिटिव
+- formal: सटीक वर्णन
+  colloquial: सही बात
+- formal: सटीक विवरण
+  colloquial: सही बात
+- formal: उच्च स्तरीय वितरक
+  colloquial: बड़े डिस्ट्रीब्यूटर
+- formal: वितरक
+  colloquial: डिस्ट्रीब्यूटर
+- formal: थोक में
+  colloquial: होलसेल में
+- formal: आवश्यकता है
+  colloquial: चाहिए
+- formal: ज़रूरत है
+  colloquial: चाहिए
+- formal: जरूरत है
+  colloquial: चाहिए
+- formal: प्रयास करना
+  colloquial: कोशिश करना
+- formal: प्रयास करें
+  colloquial: कोशिश करो
+- formal: अनुमान नहीं
+  colloquial: आइडिया नहीं

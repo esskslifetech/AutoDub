@@ -1,0 +1,61 @@
+# Carrier matrix (M4). `local` runs on the CPU laptop; `burst` runs only on the
+# consent-gated free-GPU worker (M12). Model directory names are resolved under
+# models/ (override with AUTODUB_MODELS_DIR); missing models fall back to the
+# espeak preview carrier, never to a cloud identity path.
+languages:
+  en:
+    local: {engine: pocket-tts, model_dir: pocket_tts, voice: ""}
+    burst: {engine: qwen3-tts, model: Qwen3-TTS-1.7B}
+  es:
+    local: {engine: pocket-tts, model_dir: pocket_tts, voice: ""}
+    burst: {engine: qwen3-tts, model: Qwen3-TTS-1.7B}
+  fr:
+    local: {engine: pocket-tts, model_dir: pocket_tts, voice: ""}
+    burst: {engine: qwen3-tts, model: Qwen3-TTS-1.7B}
+  de:
+    local: {engine: pocket-tts, model_dir: pocket_tts, voice: ""}
+    burst: {engine: qwen3-tts, model: Qwen3-TTS-1.7B}
+  pt:
+    local: {engine: pocket-tts, model_dir: pocket_tts, voice: ""}
+    burst: {engine: qwen3-tts, model: Qwen3-TTS-1.7B}
+  hi:
+    local: {engine: kokoro, model_dir: kokoro, voice: "0"}
+    burst: {engine: chatterbox-v3, model: Chatterbox-Multilingual-V3}
+  ja:
+    local: {engine: kokoro, model_dir: kokoro, voice: "0"}
+    burst: {engine: indextts-2.5, model: IndexTTS-2.5}
+  zh:
+    local: {engine: kokoro, model_dir: kokoro, voice: "0"}
+    burst: {engine: indextts-2.5, model: IndexTTS-2.5}
+  ko:
+    local: {engine: melo-tts, model_dir: melo_tts, voice: ""}
+    burst: {engine: chatterbox-v3, model: Chatterbox-Multilingual-V3}
+  ar:
+    local: {engine: piper, model_dir: piper_ar_JO, voice: ""}
+    burst: {engine: chatterbox-v3, model: Chatterbox-Multilingual-V3}
+  id:
+    local: {engine: piper, model_dir: piper_id_ID, voice: ""}
+    burst: {engine: chatterbox-v3, model: Chatterbox-Multilingual-V3}
+  ta:
+    local: {engine: piper, model_dir: piper_ta_IN, voice: ""}
+    burst: {engine: human-review, model: ""}
+  te:
+    local: {engine: piper, model_dir: piper_te_IN, voice: ""}
+    burst: {engine: human-review, model: ""}
+  bn:
+    local: {engine: piper, model_dir: piper_bn_BD, voice: ""}
+    burst: {engine: human-review, model: ""}
+
+# License matrix: NC weights are blocked from commercial profiles by the config
+# lint test; every engine here is either permissive or marked non-commercial.
+licenses:
+  pocket-tts: {license: CC-BY-4.0, commercial_ok: true}
+  kokoro: {license: Apache-2.0, commercial_ok: true}
+  melo-tts: {license: MIT, commercial_ok: true}
+  piper: {license: MIT, commercial_ok: true}
+  espeak-preview: {license: GPL-3.0, commercial_ok: false}
+  qwen3-tts: {license: Apache-2.0, commercial_ok: true}
+  chatterbox-v3: {license: MIT, commercial_ok: true}
+  indextts-2.5: {license: Apache-2.0, commercial_ok: true}
+  mms-vits: {license: CC-BY-NC-4.0, commercial_ok: false}
+  edge-preview: {license: Proprietary-Terms, commercial_ok: false}

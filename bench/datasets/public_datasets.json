@@ -1,0 +1,31 @@
+{
+  "benchmarks": [
+    {
+      "dataset": "CVSS-C",
+      "description": "Corpus of Voiced Speech-to-Speech Translation (EN -> ES/FR/DE/HI)",
+      "utterances": 4,
+      "duration_sec": 12.0,
+      "baseline_gpu_rtf": 0.042,
+      "baseline_cpu_rtf": 0.280,
+      "max_regression_ratio": 0.10
+    },
+    {
+      "dataset": "CoVoST-2",
+      "description": "Multilingual Speech-to-Text & Isometric Translation Benchmark",
+      "utterances": 4,
+      "duration_sec": 12.0,
+      "baseline_gpu_rtf": 0.038,
+      "baseline_cpu_rtf": 0.270,
+      "max_regression_ratio": 0.10
+    },
+    {
+      "dataset": "FLEURS-14",
+      "description": "Few-shot Learning Evaluation of Universal Representations of Speech (14 v1 languages)",
+      "utterances": 4,
+      "duration_sec": 12.0,
+      "baseline_gpu_rtf": 0.048,
+      "baseline_cpu_rtf": 0.320,
+      "max_regression_ratio": 0.10
+    }
+  ]
+}

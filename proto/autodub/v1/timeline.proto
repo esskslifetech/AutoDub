@@ -1,0 +1,145 @@
+syntax = "proto3";
+package autodub.v1;
+
+message DubProject {
+  string        project_id = 1;
+  MediaInfo     media      = 2;
+  repeated Speaker speakers = 3;
+  repeated Utterance utterances = 4;   // source timeline, sorted by start
+  repeated Track tracks = 5;           // per target language
+  PipelineRun   run = 6;
+}
+
+message MediaInfo {
+  string path = 1;
+  int32  sample_rate = 2;
+  int32  channels = 3;
+  double duration_sec = 4;
+  double fps = 5;
+  string source_lang = 6;   // BCP-47
+}
+
+message Speaker {
+  string speaker_id = 1;
+  string display_name = 2;
+  float  avg_pitch_hz = 3;
+  float  speaking_rate = 4;        // syll/sec
+  bytes  embedding = 5;            // 256-d float32, packed
+  VoicePassport passport = 6;
+}
+
+// *** Consent is a required field, not optional. ***
+message VoicePassport {
+  string passport_id = 1;
+  string subject_id = 2;
+  string consent_artifact_uri = 3;  // signed consent record
+  int64  consent_unix = 4;
+  int64  expires_unix = 5;
+  repeated string allowed_langs = 6;
+  repeated string allowed_uses = 7; // "dubbing", "education", ...
+  string watermark_payload = 8;
+  bool   synthetic_disclosure = 9; // must be true
+  string signature = 10;           // HMAC-SHA256 over canonical fields (hex)
+}
+
+message Utterance {
+  string utt_id = 1;
+  string speaker_id = 2;
+  double start_sec = 3;
+  double end_sec = 4;
+  string text_src = 5;
+  repeated Word words = 6;
+  repeated Phoneme phonemes = 7;   // from forced alignment
+  Prosody prosody = 8;
+  SilenceContext gap = 9;          // leading/trailing gap sizes
+  float lip_visibility = 10;       // 0..1 on-screen mouth visibility (LipLock)
+  string intent_tag = 11;          // sarcasm/threat/plea/joke/exposition (SceneDirector)
+}
+
+message Word {
+  string text = 1; double start = 2; double end = 3; float conf = 4;
+}
+message Phoneme {
+  string ipa = 1; double start = 2; double end = 3;
+}
+
+message Prosody {
+  repeated float f0_contour = 1;    // 100 Hz frame grid
+  repeated float energy_contour = 2;
+  float mean_f0 = 3;
+  float rate_syll_per_sec = 4;
+  string emotion_tag = 5;           // neutral/happy/question/...
+}
+
+message SilenceContext {
+  double lead_gap_ms = 1;   // silence before this utterance
+  double trail_gap_ms = 2;
+  double borrowable_ms = 3; // computed by gap_map
+}
+
+// ---- Per-target-language track ----
+message Track {
+  string target_lang = 1;
+  repeated DubSegment segments = 2;
+  MixPlan mix = 3;
+  QCReport qc = 4;
+}
+
+message DubSegment {
+  string utt_id = 1;                // links back to source Utterance
+  string text_tgt = 2;
+  double start_sec = 3;             // == source start (locked)
+  double end_sec = 4;               // == source end   (locked)
+  double synth_duration_sec = 5;    // raw TTS output length
+  FitStrategy fit_strategy = 6;
+  float  fit_ratio = 7;             // 0.85 = compressed 15%
+  string audio_path = 8;            // per-segment WAV (48k mono)
+  float  confidence = 9;
+}
+
+enum FitStrategy {
+  FIT_NONE = 0;      // landed naturally
+  FIT_TRANSLATE = 1; // L1 isometric re-decode
+  FIT_DURATION = 2;  // L2 phoneme duration control
+  FIT_STRETCH = 3;   // L3 WSOLA/phase vocoder
+  FIT_GAP = 4;       // L4 gap borrow
+  FIT_OVERFLOW = 5;  // L5 accept + duck  → flags needs_review
+}
+
+message MixPlan {
+  bool  duck_bg = 1;
+  float bg_gain_db = 2;
+  float dub_gain_db = 3;
+  bool  keep_source_stem = 4;       // original as low bed
+}
+
+message QCReport {
+  float sync_drift_ms = 1;
+  float speaker_similarity = 2;   // identity cosine proxy (honest, not MOS)
+  float wpm_deviation = 3;
+  int32 review_flags = 4;
+  repeated string issues = 5;
+  float identity_cosine = 6;      // cos(SE(dub), SE(ref)) measured
+  float emotion_cosine = 7;       // emotion embedding agreement
+  float dnsmos_ovrl = 8;          // DNSMOS P.835 OVRL
+  float roundtrip_cer = 9;        // re-ASR character error rate vs text_tgt
+  float f0_correlation = 10;      // DTW-aligned F0 correlation
+}
+
+message StageTiming {
+  string stage_name = 1;
+  double duration_ms = 2;
+  double rtf = 3;
+  bool   cache_hit = 4;
+}
+
+message PipelineRun {
+  string run_id = 1;
+  string profile = 2;               // fast / quality / realtime
+  int64  started_unix_ms = 3;
+  int64  completed_unix_ms = 4;
+  double total_rtf = 5;
+  string status = 6;                // completed / needs_review / failed
+  repeated StageTiming stages = 7;
+  string c2pa_manifest_uri = 8;
+}

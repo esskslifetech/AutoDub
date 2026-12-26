@@ -1,0 +1,12 @@
+# AutoDub v2 reference machine: i3-10110U, 8 GB RAM, no GPU.
+# Save as %USERPROFILE%\.wslconfig on Windows, then: wsl --shutdown
+[wsl2]
+memory=5GB
+swap=8GB
+processors=4
+# Keep the WSL page cache from starving the ONNX models.
+kernelCommandLine = cgroup_disable=memory
+
+[experimental]
+autoMemoryReclaim=gradual
+sparseVhd=true

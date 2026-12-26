@@ -1,0 +1,37 @@
+# Quality / cinema profile: biggest local models, director + meaning guard, LipLock, SceneEQ.
+asr:
+  model_size: "large-v3-turbo"
+  compute_type: "int8"
+  beam_size: 5
+translate:
+  register: 0.7
+  meaning_guard: true
+director:
+  model_path: ""          # set to a Qwen3-4B GGUF to enable the LLM director
+length_fit:
+  max_redecode_attempts: 5
+tts:
+  default_engine: "pocket-tts"
+  openvoice_best_of: 2
+voiceprint:
+  reference_max_total_sec: 24.0
+  reference_max_clip_sec: 12.0
+  reference_min_clip_sec: 1.0
+  reference_denoise: true
+prosody:
+  pitch_transfer_strength: 0.92
+  energy_transfer_strength: 0.85
+  openvoice_best_of: 3
+  openvoice_tau_grid: [0.25, 0.40, 0.55]
+  openvoice_verify: true
+  openvoice_min_similarity: 0.50
+  openvoice_discriminative_weight: 0.35
+  openvoice_clean_path: true
+timelock:
+  l3_algorithm: "elastic"
+liplock:
+  enabled: true
+qc:
+  roundtrip: true
+execution:
+  max_parallel_segments: 16

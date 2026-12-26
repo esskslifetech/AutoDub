@@ -1,0 +1,12 @@
+services:
+  autodub-api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.cpu
+    ports:
+      - "8000:8000"
+    environment:
+      # Required: never ship a default signing secret.
+      - AUTODUB_PASSPORT_SECRET=${AUTODUB_PASSPORT_SECRET:?set AUTODUB_PASSPORT_SECRET in the environment}
+    volumes:
+      - ../demo_output:/app/demo_output

@@ -1,0 +1,24 @@
+# Realtime profile: bounded queue, smallest beam, no verification passes.
+asr:
+  model_size: "small"
+  compute_type: "int8"
+  beam_size: 1
+translate:
+  register: 0.5
+  meaning_guard: false
+length_fit:
+  max_redecode_attempts: 1
+tts:
+  use_neural_tts: false
+  openvoice_best_of: 1
+  openvoice_verify: false
+prosody:
+  openvoice_best_of: 1
+  openvoice_verify: false
+timelock:
+  l3_algorithm: "wsola"
+qc:
+  roundtrip: false
+execution:
+  max_parallel_segments: 64
+  queue_max_size: 16

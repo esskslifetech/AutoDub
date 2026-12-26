@@ -1,0 +1,70 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.python-version
+
+# ---- Compiled C/C++ / pybind11 extension artifacts ----
+*.so
+*.pyd
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.exe
+python/autodub/_autodub_cpp*.so
+python/autodub/_autodub_cpp*.pyd
+
+# ---- CMake / Ninja build trees ----
+cpp_build/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CMakeFiles.json
+.ninja_deps
+.ninja_log
+build.ninja
+CTestTestfile.cmake
+
+# ---- Generated / runtime outputs ----
+demo_output/
+*.tmp
+*.log
+
+# ---- Tooling caches ----
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---- Node / web bundle ----
+node_modules/
+web/ui_bundle/
+
+# ---- Editors / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- Model weights (fetched by scripts, too large for git) ----
+models/**/*.pth
+models/**/*.pt
+models/**/*.onnx
+models/**/*.bin
+models/**/*.safetensors
+
+# ---- Compiled binaries / selftest executables ----
+bin/
+
+# ---- Secrets ----
+*.env
+.env

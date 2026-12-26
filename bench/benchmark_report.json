@@ -1,0 +1,101 @@
+{
+  "machine": {
+    "cpu": "x86_64",
+    "cores": 4,
+    "reference": "i3-10110U / 8 GB / no GPU"
+  },
+  "cpp_isa": "AVX2",
+  "wsola_python_ms": 906.596,
+  "wsola_cpp_ms": 42.229,
+  "wsola_speedup_x": 21.47,
+  "total_warm_rtf": 2.31559,
+  "peak_rss_mb": 160.4,
+  "memory_budget_mb": 4600,
+  "stages": [
+    {
+      "stage_name": "00_ingest",
+      "duration_ms": 688.538,
+      "rtf": 0.05738,
+      "cache_hit": false
+    },
+    {
+      "stage_name": "01_vad",
+      "duration_ms": 0.002,
+      "rtf": 0.0,
+      "cache_hit": true
+    },
+    {
+      "stage_name": "02_diarize",
+      "duration_ms": 0.001,
+      "rtf": 0.0,
+      "cache_hit": true
+    },
+    {
+      "stage_name": "03_asr",
+      "duration_ms": 0.0,
+      "rtf": 0.0,
+      "cache_hit": true
+    },
+    {
+      "stage_name": "04_align",
+      "duration_ms": 0.0,
+      "rtf": 0.0,
+      "cache_hit": true
+    },
+    {
+      "stage_name": "05_translate",
+      "duration_ms": 5824.312,
+      "rtf": 0.48536,
+      "cache_hit": false
+    },
+    {
+      "stage_name": "06_length_fit",
+      "duration_ms": 1489.144,
+      "rtf": 0.1241,
+      "cache_hit": false
+    },
+    {
+      "stage_name": "07_voiceprint",
+      "duration_ms": 2913.426,
+      "rtf": 0.24279,
+      "cache_hit": false
+    },
+    {
+      "stage_name": "08_tts",
+      "duration_ms": 3444.739,
+      "rtf": 0.28706,
+      "cache_hit": false
+    },
+    {
+      "stage_name": "09_prosody",
+      "duration_ms": 6463.655,
+      "rtf": 0.53864,
+      "cache_hit": false
+    },
+    {
+      "stage_name": "10_timelock",
+      "duration_ms": 2557.557,
+      "rtf": 0.21313,
+      "cache_hit": false
+    },
+    {
+      "stage_name": "11_12_mix",
+      "duration_ms": 2804.123,
+      "rtf": 0.23368,
+      "cache_hit": false
+    },
+    {
+      "stage_name": "12_qc",
+      "duration_ms": 1586.198,
+      "rtf": 0.13218,
+      "cache_hit": false
+    },
+    {
+      "stage_name": "14_safety",
+      "duration_ms": 15.444,
+      "rtf": 0.00129,
+      "cache_hit": false
+    }
+  ],
+  "ci_regression_check": "PASSED"
+}

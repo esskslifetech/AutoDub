@@ -1,0 +1,178 @@
+{
+  "i don't think that's a good idea.": {
+    "hi": [
+      "मुझे नहीं लगता कि यह एक अच्छा विचार है।",
+      "यह विचार ठीक नहीं लगता।",
+      "यह सही नहीं है।",
+      "सच कहूँ तो मुझे बिल्कुल नहीं लगता कि यह कोई अच्छा विचार है।"
+    ],
+    "es": [
+      "No creo que esa sea una buena idea.",
+      "No me parece buena idea.",
+      "Es mala idea.",
+      "Sinceramente no creo que esa sea una buena idea en absoluto."
+    ],
+    "ja": [
+      "それはいいかんがえだとはおもいません。",
+      "いい案とは思えません。",
+      "よくない案です。",
+      "正直なところそれはあまり良い考えだとは思えません。"
+    ],
+    "fr": [
+      "Je ne pense pas que ce soit une bonne idée.",
+      "Ce n'est pas une bonne idée.",
+      "Mauvaise idée.",
+      "Franchement je ne pense pas que ce soit une très bonne idée."
+    ],
+    "de": [
+      "Ich glaube nicht, dass das eine gute Idee ist.",
+      "Das ist keine gute Idee.",
+      "Keine gute Idee.",
+      "Ehrlich gesagt glaube ich überhaupt nicht, dass das eine gute Idee ist."
+    ],
+    "ar": [
+      "لا أعتقد أن هذه فكرة جيدة على الإطلاق.",
+      "لا أظنها فكرة جيدة.",
+      "ليست فكرة جيدة.",
+      "بصراحة لا أعتقد أن هذه فكرة جيدة في هذا الوقت."
+    ],
+    "pt": [
+      "Eu não acho que essa seja uma boa ideia.",
+      "Não parece uma boa ideia.",
+      "Não é boa ideia.",
+      "Sinceramente eu não acho que essa seja uma boa ideia agora."
+    ],
+    "ru": [
+      "Я не думаю, что это хорошая идея.",
+      "Это не лучшая идея.",
+      "Плохая идея.",
+      "Честно говоря, я совсем не думаю, что это хорошая идея."
+    ],
+    "ko": [
+      "그것은 좋은 생각이라고 생각하지 않습니다.",
+      "좋은 생각이 아닌 것 같아요.",
+      "좋은 생각 아녜요.",
+      "솔직히 말해서 저는 그것이 좋은 생각이라고 생각하지 않습니다."
+    ],
+    "zh": [
+      "我不认为这是一个好主意。",
+      "我觉得这不是好主意。",
+      "这不是好主意。",
+      "老实说我完全不认为这是一个好主意。"
+    ],
+    "it": [
+      "Non penso che questa sia una buona idea.",
+      "Non mi sembra una buona idea.",
+      "Non è una buona idea.",
+      "Sinceramente non penso proprio che questa sia una buona idea."
+    ],
+    "tr": [
+      "Bunun iyi bir fikir olduğunu düşünmüyorum.",
+      "Bu pek iyi bir fikir değil.",
+      "İyi fikir değil.",
+      "Açıkçası bunun hiç de iyi bir fikir olduğunu düşünmüyorum."
+    ],
+    "id": [
+      "Saya tidak berpikir bahwa itu adalah ide yang bagus.",
+      "Kurasa itu bukan ide bagus.",
+      "Bukan ide bagus.",
+      "Sejujurnya saya sama sekali tidak berpikir itu ide yang bagus."
+    ]
+  },
+  "we need to synchronize every single translated phrase.": {
+    "hi": [
+      "हमें हर एक अनुवादित वाक्य को सिंक्रनाइज़ करने की आवश्यकता है।",
+      "हमें हर अनुवादित वाक्य का समय मिलाना होगा।",
+      "हर वाक्य का समय मिलाना है।",
+      "हमें इस वीडियो के हर एक अनुवादित वाक्य को पूरी तरह से सिंक्रनाइज़ करना होगा।"
+    ],
+    "es": [
+      "Necesitamos sincronizar cada una de las frases traducidas.",
+      "Debemos sincronizar cada frase traducida.",
+      "Sincronicemos cada frase.",
+      "Necesitamos sincronizar cuidadosamente cada una de las frases traducidas."
+    ],
+    "ja": [
+      "ほんやくされたすべてのフレーズをどうきさせるひつようがあります。",
+      "全フレーズのどうきがひつようです。",
+      "全フレーズをどうきします。",
+      "ほんやくされたすべてのフレーズをせいかくにどうきさせるひつようがあります。"
+    ],
+    "fr": [
+      "Nous devons synchroniser chaque phrase traduite avec précision.",
+      "Il faut synchroniser chaque phrase traduite.",
+      "Synchronisons chaque phrase.",
+      "Nous devons absolument synchroniser chacune des phrases traduites."
+    ],
+    "de": [
+      "Wir müssen jeden einzelnen übersetzten Satz synchronisieren.",
+      "Jeder übersetzte Satz muss synchron sein.",
+      "Jeden Satz synchronisieren.",
+      "Wir müssen wirklich jeden einzelnen übersetzten Satz exakt synchronisieren."
+    ]
+  },
+  "can the voice cloning preserve our natural tone?": {
+    "hi": [
+      "क्या वॉयस क्लोनिंग हमारे प्राकृतिक स्वर को सुरक्षित रख सकती है?",
+      "क्या क्लोनिंग से हमारी असली आवाज़ बनी रहेगी?",
+      "क्या असली लहज़ा रहेगा?",
+      "क्या यह वॉयस क्लोनिंग तकनीक हमारे प्राकृतिक स्वर को पूरी तरह सुरक्षित रख सकती है?"
+    ],
+    "es": [
+      "¿Puede la clonación de voz preservar nuestro tono natural?",
+      "¿El clon conservará nuestro tono natural?",
+      "¿Conservará nuestro tono?",
+      "¿Realmente puede la clonación de voz preservar nuestro tono natural de habla?"
+    ],
+    "ja": [
+      "ボイスクローンはわたしたちのしぜんなこえのトーンをたもてますか？",
+      "こえのクローンでしぜんなちょうしはたもてますか？",
+      "しぜんなこえはたもてますか？",
+      "ボイスクローンぎじゅつはわたしたちのしぜんなこえのトーンをいじできますか？"
+    ],
+    "fr": [
+      "Le clonage vocal peut-il préserver notre ton naturel ?",
+      "Le clonage garde-t-il notre ton naturel ?",
+      "Garde-t-il notre ton ?",
+      "Est-ce que le clonage vocal peut vraiment préserver notre ton naturel ?"
+    ],
+    "de": [
+      "Kann das Stimmenklonen unseren natürlichen Tonfall bewahren?",
+      "Bewahrt das Klonen unseren natürlichen Ton?",
+      "Bleibt unser Ton natürlich?",
+      "Kann das Stimmenklonen wirklich unseren natürlichen Sprachklang bewahren?"
+    ]
+  },
+  "yes, timeline lock keeps drift under forty milliseconds.": {
+    "hi": [
+      "हाँ, टाइमलाइन लॉक ड्रिफ्ट को चालीस मिलीसेकंड से कम रखता है।",
+      "हाँ, टाइमलाइन लॉक अंतर चालीस मिलीसेकंड से कम रखता है।",
+      "हाँ, अंतर चालीस मिलीसेकंड से कम है।",
+      "जी हाँ, हमारा टाइमलाइन लॉक सिस्टम ड्रिफ्ट को हमेशा चालीस मिलीसेकंड से कम रखता है।"
+    ],
+    "es": [
+      "Sí, el bloqueo temporal mantiene el desfase bajo cuarenta milisegundos.",
+      "Sí, el desfase queda bajo cuarenta milisegundos.",
+      "Sí, menos de cuarenta milisegundos.",
+      "Por supuesto, el bloqueo de línea temporal mantiene el desfase bajo cuarenta milisegundos."
+    ],
+    "ja": [
+      "はい、タイムラインロックによりずれはよんじゅうミリびょういかにおさえられます。",
+      "はい、ずれはよんじゅうミリびょういかにたもたれます。",
+      "はい、ずれはよんじゅうミリびょういかです。",
+      "はい、タイムラインロックきのうによってずれはつねによんじゅうミリびょういかにおさえられます。"
+    ],
+    "fr": [
+      "Oui, le verrouillage temporel garde le décalage sous quarante millisecondes.",
+      "Oui, l'écart reste sous quarante millisecondes.",
+      "Oui, moins de quarante millisecondes.",
+      "Absolument, le verrouillage temporel maintient le décalage sous quarante millisecondes."
+    ],
+    "de": [
+      "Ja, die Zeitachsen-Sperre hält den Versatz unter vierzig Millisekunden.",
+      "Ja, der Versatz bleibt unter vierzig Millisekunden.",
+      "Ja, unter vierzig Millisekunden.",
+      "Ja, die präzise Zeitachsen-Sperre hält den Versatz stets unter vierzig Millisekunden."
+    ]
+  }
+}

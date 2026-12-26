@@ -1,0 +1,28 @@
+# Cinema profile: biggest local models, LLM director, full QC. Expect ~45-55 min/4-min clip.
+asr:
+  model_size: "large-v3-turbo"
+  compute_type: "int8"
+  beam_size: 5
+translate:
+  register: 0.7
+  meaning_guard: true
+director:
+  model_path: "models/qwen3_4b_q4/model.gguf"
+length_fit:
+  max_redecode_attempts: 5
+tts:
+  default_engine: "pocket-tts"
+  openvoice_best_of: 2
+prosody:
+  openvoice_best_of: 3
+  openvoice_tau_grid: [0.25, 0.40, 0.55]
+  openvoice_verify: true
+  openvoice_min_similarity: 0.50
+timelock:
+  l3_algorithm: "elastic"
+liplock:
+  enabled: true
+qc:
+  roundtrip: true
+execution:
+  max_parallel_segments: 16
